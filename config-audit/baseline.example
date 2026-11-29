@@ -1,0 +1,35 @@
+# Nonsecret configuration baseline for Lab 9
+# Copy to baseline.env locally if needed, but do NOT put secrets here.
+# Values should describe the approved staging configuration.
+
+APP_ENV=local
+APP_DEBUG=false
+APP_URL=http://127.0.0.1:8080
+
+# Expected web root (inside container/target)
+EXPECTED_DOCUMENT_ROOT=/var/www/public
+
+# Writable paths (relative to app root)
+WRITABLE_PATHS=storage,bootstrap/cache
+
+# Expected service identity
+EXPECTED_SERVICE_USER=laravel
+EXPECTED_SERVICE_GROUP=laravel
+
+# Database expectations (no passwords)
+DB_CONNECTION=mysql
+DB_HOST=db
+DB_PORT=3306
+DB_DATABASE=laravel_request_container_db
+DB_USERNAME=container_user
+DB_HOST_EXPECTED_PRIVATE=true
+
+# Exposed services/ports (approved)
+APPROVED_EXPOSED_PORTS=127.0.0.1:8080->80/tcp
+DB_PORT_PUBLISHED=false
+
+# TLS/patching responsibility (documentation fields)
+TLS_ENDPOINT=UNVERIFIED
+TLS_RENEWAL_OWNER=UNVERIFIED
+PATCHING_OWNER=UNVERIFIED
+FIREWALL_OWNER=UNVERIFIED

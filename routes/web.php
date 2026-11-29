@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
+Route::get('/health', fn () => response()->json(['status' => 'ok']));
+
 // Guest Routes (Only unauthenticated users can access)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -26,3 +28,4 @@ Route::middleware('auth')->group(function () {
     Route::post('/document-requests', [DocumentRequestController::class, 'store'])->name('document-requests.store');
     Route::patch('/document-requests/{documentRequest}', [DocumentRequestController::class, 'updateStatus'])->name('document-requests.update-status');
 });
+
