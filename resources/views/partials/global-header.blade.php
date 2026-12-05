@@ -2,17 +2,22 @@
     <div class="header-content">
         <div class="header-brand">
             <div class="brand-icon">
-                <img src="{{ asset('images/logo-img.png') }}" alt="Document Request System logo">
+                <svg class="lucide lucide-square-text" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                    <path d="M7 8h8"></path>
+                    <path d="M7 12h10"></path>
+                    <path d="M7 16h6"></path>
+                </svg>
             </div>
             <div class="brand-text">
-                <h1>Document Request System</h1>
-                <p class="header-subtitle">{{ $headerSubtitle ?? 'Registrar Services Portal' }}</p>
+                <p class="header-subtitle">{{ $headerSubtitle ?? (auth()->user()->isAdministrator() ? 'Review and update document requests' : 'Request and track your school documents') }}</p>
             </div>
         </div>
 
         <div class="header-user-wrapper">
             <button type="button" class="user-card-btn" id="userMenuBtn" onclick="toggleUserDropdown(event)" aria-haspopup="true" aria-expanded="false">
-                <div class="avatar" aria-hidden="true">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
+                @php($avatarColor = auth()->user()->avatarColor())
+                <div class="avatar" aria-hidden="true" style="background: {{ $avatarColor['bg'] }}; color: {{ $avatarColor['fg'] }}">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
                 <div class="user-info">
                     <strong>{{ auth()->user()->name }}</strong>
                     <span class="user-role {{ auth()->user()->role }}">{{ auth()->user()->role }}</span>

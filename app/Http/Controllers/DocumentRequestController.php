@@ -51,6 +51,14 @@ class DocumentRequestController extends Controller
             'item_name' => ['required', 'string', 'max:150'],
             'quantity'  => ['required', 'integer', 'min:1'],
             'purpose'   => ['required', 'string', 'max:2000'],
+        ], [
+            'item_name.required' => 'Please choose a document.',
+            'item_name.max' => 'That document name is too long. Please pick one from the list.',
+            'quantity.required' => 'Please enter how many copies you need.',
+            'quantity.integer' => 'Please enter a whole number for the quantity.',
+            'quantity.min' => 'The quantity must be at least 1.',
+            'purpose.required' => 'Please tell us why you need this document.',
+            'purpose.max' => 'Please keep your reason under 2,000 characters.',
         ]);
 
         $documentRequest = new DocumentRequest();
@@ -63,7 +71,7 @@ class DocumentRequestController extends Controller
         $documentRequest->status = 'pending';
         $documentRequest->save();
 
-        return redirect()->route('dashboard')->with('success', 'Document request submitted successfully!');
+        return redirect()->route('dashboard')->with('success', 'Your request has been sent!');
     }
 
     /**
@@ -76,11 +84,14 @@ class DocumentRequestController extends Controller
 
         $validated = $request->validate([
             'status' => ['required', 'string', 'in:pending,approved,rejected'],
+        ], [
+            'status.required' => 'Please choose a status.',
+            'status.in' => 'Please choose Pending, Approved, or Rejected.',
         ]);
 
         $documentRequest->status = $validated['status'];
         $documentRequest->save();
 
-        return redirect()->route('dashboard')->with('success', 'Request status updated successfully!');
+        return redirect()->route('dashboard')->with('success', 'Status updated.');
     }
 }

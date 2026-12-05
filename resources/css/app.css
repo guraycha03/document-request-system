@@ -27,6 +27,11 @@
     --primary: #2f6b57;
     --primary-hover: #245343;
     --primary-ring: rgba(47, 107, 87, 0.16);
+    --primary-light: #e9f3f1;
+
+    /* Softer, easy-on-the-eyes focus feedback for form fields */
+    --focus-border: #8ec3b2;
+    --focus-ring: rgba(142, 195, 178, 0.28);
     
     --approved: #2c5a47;
     --approved-bg: #e8f3ee;
@@ -139,6 +144,12 @@ body.dashboard-page {
     object-fit: contain;
 }
 
+.brand-icon svg {
+    width: 34px;
+    height: 34px;
+    color: var(--primary);
+}
+
 .brand h1 {
     font-family: var(--font-heading);
     font-size: 21px;
@@ -196,7 +207,7 @@ input, select, textarea {
     width: 100%;
     height: 48px;
     padding: 0 16px;
-    border: 1px solid var(--border);
+    border: 1.5px solid #cbd5e1;
     border-radius: var(--radius-input);
     font-size: 14.5px;
     font-family: inherit;
@@ -228,12 +239,206 @@ select {
 }
 
 input:hover, select:hover, textarea:hover {
-    border-color: var(--border-hover);
+    border-color: #94a3b8;
 }
 
 input:focus, select:focus, textarea:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3.5px var(--primary-ring);
+    border-width: 2px;
+    border-color: var(--focus-border);
+}
+
+/* ---- Custom document-type dropdown (replaces native <select>) ---- */
+.custom-select {
+    position: relative;
+}
+
+.custom-select__control {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 16px 0 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: var(--radius-input);
+    background-color: var(--surface);
+    background-repeat: no-repeat;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.custom-select__control:hover {
+    border-color: var(--focus-border);
+    background-color: #fbfdfc;
+}
+
+.custom-select__control:focus-visible {
+    outline: none;
+    border-width: 2px;
+    border-color: var(--focus-border);
+}
+
+.custom-select__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Placeholder state before a choice is made */
+.custom-select.is-empty .custom-select__value {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.custom-select__chevron {
+    flex: 0 0 auto;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.custom-select.is-open .custom-select__chevron {
+    transform: rotate(180deg);
+}
+
+/* Open state on the trigger */
+.custom-select.is-open .custom-select__control {
+    border-width: 2px;
+    border-color: var(--focus-border);
+}
+
+/* Validation error state */
+.custom-select.is-error .custom-select__control {
+    border-color: #dc2626;
+}
+
+.custom-select__error {
+    display: none;
+    font-size: 12.5px;
+    color: #dc2626;
+    margin-top: 6px;
+}
+
+.custom-select.is-error + .custom-select__error {
+    display: block;
+}
+
+/* ---- Dropdown panel ---- */
+.custom-select__menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 70;
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 20px 45px -18px rgba(15, 23, 42, 0.35), 0 6px 16px -10px rgba(15, 23, 42, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+}
+
+.custom-select.is-open .custom-select__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.custom-select__menu::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-select__menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-select__menu::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 8px;
+}
+
+.custom-select__menu::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+.custom-select__group + .custom-select__group {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
+}
+
+.custom-select__group-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    padding: 10px 12px 5px;
+}
+
+.custom-select__option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 400;
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.custom-select__option span {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.custom-select__option:hover,
+.custom-select__option:focus-visible {
+    outline: none;
+    background: #eef6f2;
+    color: var(--primary);
+}
+
+.custom-select__check {
+    flex: 0 0 auto;
+    opacity: 0;
+    color: #fff;
+}
+
+.custom-select__option[aria-selected="true"] {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.custom-select__option[aria-selected="true"]:hover,
+.custom-select__option[aria-selected="true"]:focus-visible {
+    background: var(--primary);
+    color: #fff;
+}
+
+.custom-select__option[aria-selected="true"] .custom-select__check {
+    opacity: 1;
 }
 
 /* Password Toggle Icon */
@@ -379,34 +584,39 @@ tbody tr:hover { background: #f8fafc; }
 .status.rejected { background: var(--rejected-bg); color: var(--rejected); border-color: var(--rejected-border); }
 .status.rejected::before { background: #c44545; }
 
-/* 8. Tabs */
+/* 8. Tabs — simple, clean outlined tabs */
 .tab-header {
     display: flex;
-    border-bottom: 1px solid var(--border);
-    margin: -32px -32px 24px;
+    gap: 10px;
+    margin: 24px -32px 24px;
     padding: 0 32px;
 }
 .tab-btn {
-    background: transparent;
-    border: none;
-    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 20px;
     font-size: 14px;
-    font-weight: 600;
-    color: var(--text-muted);
+    font-weight: 500;
+    color: #475569;
     cursor: pointer;
-    position: relative;
-    transition: color 0.15s ease;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
-.tab-btn:hover { color: var(--text-main); }
-.tab-btn.active { color: var(--primary); }
-.tab-btn.active::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: var(--primary);
+.tab-btn:hover {
+    border-color: var(--border-hover);
+    color: var(--text-main);
+    background-color: #f8fafc;
+}
+.tab-btn.active {
+    border-color: var(--border-hover);
+    color: var(--text-main);
+    background-color: var(--surface);
+}
+.tab-btn .tab-count {
+    margin-left: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.85;
 }
 .tab-pane { display: none; animation: fadeIn 0.15s ease; }
 .tab-pane.active { display: block; }
@@ -456,8 +666,8 @@ input, select, textarea, button {
 
 /* Custom, sleek focus styling instead of default browser dark borders */
 input:focus, select:focus, textarea:focus {
-    border-color: var(--primary) !important;
-    box-shadow: 0 0 0 4px var(--primary-ring) !important;
+    border-width: 2px !important;
+    border-color: var(--focus-border) !important;
 }
 
 /* Remove default dark focus outline in Chrome/Safari/Edge */
@@ -479,21 +689,21 @@ body.login-page { padding-top: 32px; }
     right: 0;
     background: #ffffff;
     border-bottom: 1px solid var(--border);
-    padding: 12px 28px;
+    padding: 12px 20px;
     z-index: 100;
 }
 
+/* Full-bleed: deliberately NO max-width / auto-centering, so the brand and the
+   account card pin to the header's own edges instead of tracking .container. */
 .header-content {
     width: 100%;
-    max-width: 1080px;
-    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
 }
 
-.header-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.header-brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto; }
 
 .header-brand .brand-icon {
     width: 40px;
@@ -504,31 +714,25 @@ body.login-page { padding-top: 32px; }
     margin-bottom: 0;
 }
 .header-brand .brand-icon img { width: 24px; height: 24px; object-fit: contain; }
+.header-brand .brand-icon svg { width: 24px; height: 24px; color: var(--primary); }
 
 .brand-text { min-width: 0; }
-.brand-text h1 {
-    font-family: var(--font-heading);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+
+/* Ellipsis so the strapline can never push the account card off the row */
+.header-subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
     margin: 0;
-    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.header-subtitle {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin: 1px 0 0;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    font-weight: 500;
-}
-
 /* Account menu */
-.header-user-wrapper { position: relative; }
+.header-user-wrapper { position: relative; flex-shrink: 0; }
 
 .user-card-btn {
     display: flex;
@@ -640,14 +844,38 @@ body.login-page { padding-top: 32px; }
 .logout-item { color: var(--rejected); font-weight: 600; }
 .logout-item:hover { background: var(--rejected-bg) !important; }
 
+/* Header stays on ONE row at every width — it must never wrap below the logo.
+   Past ~560px the account card collapses to the avatar only; the button keeps
+   its click handler, so the toolkit/dropdown still opens as usual. */
 @media (max-width: 720px) {
     .global-header { padding: 10px 16px; }
-    .header-content { flex-direction: column; align-items: stretch; gap: 10px; }
-    .user-card-btn { width: 100%; justify-content: space-between; }
-    .user-dropdown-menu { width: 100%; }
-    body { padding-top: 150px; }
-    body.dashboard-page { padding: 150px 16px 40px; }
-    .brand-text h1 { white-space: normal; }
+    .header-content { gap: 12px; }
+    .header-brand { gap: 10px; }
+    body { padding-top: 84px; }
+    body.dashboard-page { padding: 84px 16px 40px; }
+    .user-dropdown-menu { width: min(240px, calc(100vw - 32px)); }
+}
+
+@media (max-width: 560px) {
+    .header-subtitle { display: none; }
+
+    .user-card-btn {
+        padding: 5px;
+        gap: 0;
+        border-radius: 999px;
+    }
+
+    .user-card-btn .user-info,
+    .user-card-btn .dropdown-chevron {
+        display: none;
+    }
+
+    .user-card-btn .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        font-size: 14px;
+    }
 }
 
 
@@ -682,60 +910,73 @@ body.login-page { padding-top: 32px; }
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: 18px;
     margin-bottom: 24px;
 }
 
 .stat-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 18px 18px;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    border-radius: 12px;
+    padding: 23px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    gap: 23px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
 }
 .stat-card:hover {
-    border-color: var(--border-hover);
-    box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.12);
+    border-color: #c9deda;
+    box-shadow: 0 5px 16px rgba(37, 59, 58, 0.05);
+    transform: translateY(-2px);
 }
 
 .stat-label {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
+    gap: 11px;
+    font-size: 13px;
+    font-weight: 500;
     color: var(--text-muted);
+    min-width: 0;
 }
 
-.stat-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--text-muted);
+/* Tinted rounded badge that houses the glyph */
+.stat-icon {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
+    padding: 9px;
+    border-radius: 9px;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.stat-icon svg {
+    width: 19px;
+    height: 19px;
 }
 
 .stat-value {
     font-family: var(--font-heading);
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--text-main);
     line-height: 1;
+    letter-spacing: -1px;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
 }
 
-.stat-card.tone-pending .stat-dot { background: #d9a13b; }
-.stat-card.tone-pending .stat-value { color: var(--pending); }
-.stat-card.tone-approved .stat-dot { background: var(--approved); }
-.stat-card.tone-approved .stat-value { color: var(--approved); }
-.stat-card.tone-rejected .stat-dot { background: #c44545; }
-.stat-card.tone-rejected .stat-value { color: var(--rejected); }
+/* Status tones tint the icon badge only — the figure stays neutral */
+.stat-card.tone-pending .stat-icon { background: var(--pending-bg); color: var(--pending); }
+.stat-card.tone-approved .stat-icon { background: var(--approved-bg); color: var(--approved); }
+.stat-card.tone-rejected .stat-icon { background: var(--rejected-bg); color: var(--rejected); }
 
 .count-badge {
     display: inline-flex;
@@ -757,12 +998,23 @@ body.login-page { padding-top: 32px; }
 }
 
 @media (max-width: 900px) {
-    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .page-header { flex-direction: column; align-items: flex-start; }
 }
+@media (max-width: 850px) {
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
 @media (max-width: 480px) {
-    .stats-grid { grid-template-columns: 1fr; }
     .page-title { font-size: 22px; }
+    .stats-grid { gap: 11px; }
+    .stat-card {
+        padding: 16px;
+        gap: 19px;
+        border-radius: 10px;
+    }
+    .stat-label { font-size: 12px; gap: 8px; }
+    .stat-icon { width: 32px; height: 32px; padding: 8px; }
+    .stat-icon svg { width: 16px; height: 16px; }
+    .stat-value { font-size: 27px; }
 }
 
 
@@ -808,15 +1060,70 @@ input[readonly]:focus { box-shadow: none; border-color: var(--border); }
 .form-actions {
     display: flex;
     justify-content: flex-end;
-    padding-top: 8px;
+    padding-top: 16px;
     margin-top: 4px;
-    border-top: 1px solid var(--border);
 }
 .form-actions .button { width: auto; padding: 0 32px; }
 
 @media (max-width: 720px) {
     .form-grid { grid-template-columns: 1fr; }
     .form-actions .button { width: 100%; }
+}
+
+/* Submit Request button — Uiverse-style slide-in arrow, themed to the system.
+   Scoped to .button-submit so tabs / admin controls keep their own styling. */
+.button.button-submit {
+    position: relative;
+    width: auto;
+    padding: 16px 32px;
+    border-radius: 4px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.5s ease, box-shadow 0.5s ease, transform 0.05s ease;
+    box-shadow: 0 2px 6px rgba(47, 107, 87, 0.16);
+}
+
+.button.button-submit:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 4px 12px rgba(47, 107, 87, 0.22);
+}
+
+.button.button-submit:active {
+    transform: translateY(1px);
+}
+
+/* Label wrapper — text is perfectly centered at rest. On hover the label
+   shifts slightly left to open room for the arrow sliding in on the right. */
+.button.button-submit span {
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.5s ease;
+}
+
+.button.button-submit:hover span {
+    transform: translateX(-13px);
+}
+
+.button.button-submit .button-submit__icon {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translate(12px, -50%);
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.button.button-submit:hover .button-submit__icon {
+    transform: translate(0, -50%);
+    opacity: 1;
+}
+
+@media (max-width: 720px) {
+    .form-actions .button.button-submit { width: 100%; }
 }
 
 
