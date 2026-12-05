@@ -124,12 +124,20 @@ class DocumentRequestAccessTest extends TestCase
         $this->actingAs($admin)
             ->get('/')
             ->assertOk()
+            ->assertSee('Pending Requests')
+            ->assertSee('All Requests')
+            ->assertSee('Requester')
+            ->assertSee('Confirm status update')
+            ->assertDontSee('Waiting for Your Decision')
+            ->assertDontSee('requests students have sent')
             ->assertSee('Jane Document A')
             ->assertSee('Alon Document B');
 
         $this->actingAs($admin)
             ->get('/document-requests/'.$other->id)
             ->assertOk()
+            ->assertSee('dropdown-control')
+            ->assertDontSee('Only the status will change.')
             ->assertSee('Alon Document B');
 
         $this->actingAs($admin)
@@ -206,6 +214,41 @@ class DocumentRequestAccessTest extends TestCase
             ->assertOk()
             ->assertDontSee('<b>LAB3</b>', false)
             ->assertSee('For &lt;b&gt;LAB3&lt;/b&gt; O&#039;Brien submission', false);
+    }
+
+    public function test_t09_student_can_request_equipment_for_an_organization_event(): void
+    {
+        $student = $this->makeStudent('Jane Lim', 'jane.lim@school.edu');
+        $requestType = 'Equipment Borrowing Request';
+
+        $this->actingAs($student)
+            ->get('/')
+            ->assertOk()
+            ->assertSee($requestType);
+
+        $this->actingAs($student)
+            ->post('/document-requests', [
+                'item_name' => $requestType,
+                'quantity' => 1,
+                'purpose' => 'Borrow an HDMI adapter for the student association event STAGE-LIB-08.',
+            ])
+            ->assertRedirect(route('dashboard'));
+
+        $record = DocumentRequest::sole();
+
+        $this->assertSame($requestType, $record->item_name);
+        $this->assertSame(1, $record->quantity);
+        $this->assertSame(
+            'Borrow an HDMI adapter for the student association event STAGE-LIB-08.',
+            $record->purpose
+        );
+
+        $this->actingAs($student)
+            ->get('/document-requests/'.$record->id)
+            ->assertOk()
+            ->assertSee($requestType)
+            ->assertSee('HDMI adapter')
+            ->assertSee('STAGE-LIB-08');
     }
 
     public function test_t10_administrator_invalid_status_is_rejected(): void

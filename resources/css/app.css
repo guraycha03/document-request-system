@@ -247,30 +247,44 @@ input:focus, select:focus, textarea:focus {
     border-color: var(--focus-border);
 }
 
-/* ---- Custom document-type dropdown (replaces native <select>) ---- */
+/* ---- Shared dropdown control styling ---- */
+.dropdown-control {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: var(--radius-input);
+    background-color: var(--surface);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.dropdown-control:hover {
+    border-color: var(--focus-border);
+}
+
+.dropdown-control:focus-visible,
+select.dropdown-control:focus {
+    border-width: 2px;
+    border-color: var(--focus-border);
+}
+
+/* ---- Custom request-type dropdown (replaces native <select>) ---- */
 .custom-select {
     position: relative;
 }
 
 .custom-select__control {
-    width: 100%;
-    height: 48px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 0 16px 0 16px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: var(--radius-input);
-    background-color: var(--surface);
-    background-repeat: no-repeat;
-    font-family: inherit;
-    font-size: 14.5px;
-    font-weight: 500;
-    color: var(--text-main);
     text-align: left;
     cursor: pointer;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .custom-select__control:hover {
@@ -538,13 +552,11 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* 7. Tables & Badges */
-.table-wrap { 
-    overflow-x: auto;
-    scrollbar-width: none;
+.table-wrap {
+    overflow: visible;
 }
-.table-wrap::-webkit-scrollbar { display: none; }
 
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
 th {
     background: #f8fafc;
     font-size: 11px;
@@ -554,9 +566,11 @@ th {
     color: var(--text-muted);
     text-align: left;
     padding: 12px 14px;
-    white-space: nowrap;
+    white-space: normal;
 }
 td { padding: 14px; border-top: 1px solid var(--border); vertical-align: top; }
+.table-wrap th,
+.table-wrap td { overflow-wrap: anywhere; }
 tbody tr:hover { background: #f8fafc; }
 
 .status {
@@ -641,12 +655,10 @@ body::-webkit-scrollbar {
     display: none; /* Chrome, Safari, Opera */
 }
 
-/* Optional: Hide scrollbars on scrollable elements while retaining scrolling capability */
-.table-wrap, textarea {
-    scrollbar-width: none;
+/* Keep textareas scrollable without showing their scrollbar. */
+textarea {
     -ms-overflow-style: none;
 }
-.table-wrap::-webkit-scrollbar,
 textarea::-webkit-scrollbar {
     display: none;
 }
@@ -1145,15 +1157,13 @@ input[readonly]:focus { box-shadow: none; border-color: var(--border); }
     margin: 0;
 }
 
-.table-wrap { 
-    overflow-x: auto;
-    scrollbar-width: none;
+.table-wrap {
+    overflow: visible;
     border: 1px solid var(--border);
     border-radius: 12px;
 }
-.table-wrap::-webkit-scrollbar { display: none; }
 
-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13.5px; }
 th {
     background: #f8fafc;
     font-size: 10.5px;
@@ -1163,7 +1173,7 @@ th {
     color: var(--text-muted);
     text-align: left;
     padding: 11px 14px;
-    white-space: nowrap;
+    white-space: normal;
     border-bottom: 1px solid var(--border);
 }
 th:first-child, td:first-child { padding-left: 16px; }
@@ -1234,12 +1244,14 @@ td:last-child { text-align: right; }
 
 .status-select {
     width: auto;
-    min-width: 118px;
+    min-width: 150px;
+}
+
+.status-select .custom-select__control {
     height: 36px;
-    padding: 0 34px 0 12px;
-    font-size: 13px;
+    padding: 0 12px;
     border-radius: 9px;
-    background-position: right 11px center;
+    font-size: 13px;
 }
 
 .action-btn {
@@ -1253,9 +1265,90 @@ td:last-child { text-align: right; }
     flex-shrink: 0;
 }
 
+.table-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.table-pagination__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.table-pagination button {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text-main);
+    font: inherit;
+    cursor: pointer;
+}
+
+.table-pagination button:hover:not(:disabled) {
+    border-color: var(--border-hover);
+}
+
+.table-pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.confirmation-dialog {
+    position: fixed;
+    inset: 0;
+    height: fit-content;
+    width: min(440px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100% - 32px);
+    margin: auto;
+    overflow: auto;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text-main);
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.25);
+}
+
+.confirmation-dialog::backdrop {
+    background: transparent;
+}
+
+.confirmation-dialog__content {
+    padding: 26px;
+}
+
+.confirmation-dialog h2 {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.confirmation-dialog p {
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.confirmation-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
 @media (max-width: 720px) {
     .status-form { flex-wrap: wrap; }
     .cell-purpose { max-width: 180px; }
+    .table-pagination { align-items: flex-start; flex-direction: column; }
 }
 
 
@@ -1349,6 +1442,42 @@ p.empty {
 
 .cell-actions { white-space: nowrap; }
 .cell-actions .status-form { width: auto; }
+.table-wrap .cell-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    white-space: normal;
+}
+.table-wrap .cell-actions .status-form {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+}
+.table-wrap .status-select { flex: 1; width: auto; min-width: 150px; }
+.admin-requests-table { table-layout: fixed; }
+.admin-requests-table th:first-child,
+.admin-requests-table td:first-child { width: 64px; }
+.admin-requests-table th:nth-child(4),
+.admin-requests-table td:nth-child(4) { width: 76px; }
+.admin-requests-table th:nth-child(4),
+.admin-requests-table td:nth-child(4) { text-align: center; }
+.admin-requests-table th:last-child,
+.admin-requests-table td:last-child { width: 260px; }
+.admin-requests-table .timestamp-col { white-space: normal; }
+
+@media (max-width: 900px) {
+    .admin-table-wrap {
+        overflow-x: auto;
+    }
+
+    .admin-requests-table {
+        min-width: 900px;
+    }
+}
 
 /* ==========================================================================
    STUDENT FORM NOTES AND VALIDATION ERRORS

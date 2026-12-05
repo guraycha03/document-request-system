@@ -52,7 +52,7 @@ class DocumentRequestController extends Controller
             'quantity'  => ['required', 'integer', 'min:1'],
             'purpose'   => ['required', 'string', 'max:2000'],
         ], [
-            'item_name.required' => 'Please choose a document.',
+            'item_name.required' => 'Please choose a request type.',
             'item_name.max' => 'That document name is too long. Please pick one from the list.',
             'quantity.required' => 'Please enter how many copies you need.',
             'quantity.integer' => 'Please enter a whole number for the quantity.',

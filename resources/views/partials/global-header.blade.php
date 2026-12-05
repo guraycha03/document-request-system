@@ -9,9 +9,6 @@
                     <path d="M7 16h6"></path>
                 </svg>
             </div>
-            <div class="brand-text">
-                <p class="header-subtitle">{{ $headerSubtitle ?? (auth()->user()->isAdministrator() ? 'Review and update document requests' : 'Request and track your school documents') }}</p>
-            </div>
         </div>
 
         <div class="header-user-wrapper">
