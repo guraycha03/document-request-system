@@ -1,13 +1,13 @@
 <section class="card">
     <div class="card-head">
         <div>
-            <h2 class="card-title">Document Request Center</h2>
-            <p class="card-subtitle">Complete the form below to file a new request with the registrar.</p>
+            <h2 class="card-title">Request a Document</h2>
+            <p class="card-subtitle">Fill out the form below to ask for a document.</p>
         </div>
     </div>
 
     <div class="tab-header">
-        <button class="tab-btn active" data-tab="request-form" type="button">Request Form</button>
+        <button class="tab-btn active" data-tab="request-form" type="button">New Request</button>
         <button class="tab-btn" data-tab="my-requests" type="button">My Requests <span class="tab-count">{{ $requests->count() }}</span></button>
     </div>
 
@@ -17,24 +17,64 @@
                 @csrf
 
 
-                <div class="form-section-label">Requester details</div>
+                <div class="form-section-label">Your details</div>
                 <div class="account-note">
                     <span><strong>Name:</strong> {{ auth()->user()->name }}</span>
                     <span><strong>Email:</strong> {{ auth()->user()->email }}</span>
-                    <span class="field-hint">Attached automatically from your signed-in account. These fields are not accepted from the form.</span>
                 </div>
 
-                <div class="form-section-label">Request information</div>
+                <div class="form-section-label">What you need</div>
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="item_name">Document Type / Item Name</label>
-                        <select id="item_name" name="item_name" required>
-                            <option value="">-- Select --</option>
-                            <option value="Certificate of Employment">Certificate of Employment</option>
-                            <option value="Transcript of Records">Transcript of Records</option>
-                            <option value="Barangay Clearance">Barangay Clearance</option>
-                            <option value="Good Moral Certificate">Good Moral Certificate</option>
-                        </select>
+                        <label for="item_name">Document</label>
+                        <div class="custom-select is-empty" id="docTypeSelect">
+                            <input type="hidden" name="item_name" id="item_name" value="" required>
+                            <button type="button" class="custom-select__control" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="item_name">
+                                <span class="custom-select__value">Choose a document</span>
+                                <svg class="custom-select__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </button>
+
+                            <div class="custom-select__menu" role="listbox" aria-label="Document type">
+                                <div class="custom-select__group">
+                                    <div class="custom-select__group-label">Academic Records</div>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Transcript of Records" aria-selected="false"><span>Transcript of Records</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Certificate of Enrollment" aria-selected="false"><span>Certificate of Enrollment</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Certificate of Registration" aria-selected="false"><span>Certificate of Registration</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Certificate of Grades" aria-selected="false"><span>Certificate of Grades</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Class Schedule" aria-selected="false"><span>Class Schedule</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Course Description" aria-selected="false"><span>Course Description</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Certificate of Good Standing" aria-selected="false"><span>Certificate of Good Standing</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                </div>
+
+                                <div class="custom-select__group">
+                                    <div class="custom-select__group-label">Clearances</div>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Library Clearance" aria-selected="false"><span>Library Clearance</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Clinic Clearance" aria-selected="false"><span>Clinic Clearance</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Guidance Clearance" aria-selected="false"><span>Guidance Clearance</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Cashier Clearance" aria-selected="false"><span>Cashier Clearance</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Certificate of No Pending Obligations" aria-selected="false"><span>Certificate of No Pending Obligations</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                </div>
+
+                                <div class="custom-select__group">
+                                    <div class="custom-select__group-label">Enrollment and Graduation</div>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Certificate of Graduation" aria-selected="false"><span>Certificate of Graduation</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Diploma" aria-selected="false"><span>Diploma</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Honorable Dismissal" aria-selected="false"><span>Honorable Dismissal</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Transfer Credentials" aria-selected="false"><span>Transfer Credentials</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                </div>
+
+                                <div class="custom-select__group">
+                                    <div class="custom-select__group-label">Other Certifications</div>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Certificate of Good Moral Character" aria-selected="false"><span>Certificate of Good Moral Character</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Certificate of Scholarship" aria-selected="false"><span>Certificate of Scholarship</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Certificate of Internship" aria-selected="false"><span>Certificate of Internship</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Student Identification Card" aria-selected="false"><span>Student Identification Card</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Certificate of Employment" aria-selected="false"><span>Certificate of Employment</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="custom-select__error">Please choose a document first.</span>
+                        <span class="field-hint">Pick the document you need from the list.</span>
                     </div>
                     <div class="form-group">
                         <label for="quantity">Quantity</label>
@@ -44,19 +84,19 @@
 
                 <div class="form-group">
                     <label for="purpose">Purpose</label>
-                    <textarea id="purpose" name="purpose" rows="3" maxlength="2000" required placeholder="State the reason for this request..."></textarea>
-                    <span class="field-hint">Maximum of 2,000 characters.</span>
+                    <textarea id="purpose" name="purpose" rows="3" maxlength="2000" required placeholder="Why do you need this document?"></textarea>
+                    <span class="field-hint">Up to 2,000 characters.</span>
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="button">Submit Request</button>
+                    <button type="submit" class="button button-submit"><span>Send Request</span><svg class="button-submit__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
                 </div>
             </form>
         </div>
 
         <div id="my-requests" class="tab-pane">
             <div class="table-head">
-                <h3 class="table-title">Submission History</h3>
+                <h3 class="table-title">Requests I've Sent</h3>
             </div>
 
             @if ($requests->isEmpty())
@@ -65,20 +105,20 @@
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                         <polyline points="14 2 14 8 20 8"></polyline>
                     </svg>
-                    <p>You have not submitted any document requests yet.</p>
-                    <span>Switch to the Request Form tab to file your first request.</span>
+                    <p>You haven't sent any requests yet.</p>
+                    <span>Go to the New Request tab to send your first one.</span>
                 </div>
             @else
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>No.</th>
                                 <th>Document</th>
-                                <th>Qty</th>
+                                <th>Copies</th>
                                 <th>Purpose</th>
                                 <th>Status</th>
-                                <th>Submitted</th>
+                                <th>Date Sent</th>
                                 <th class="th-action">Details</th>
                             </tr>
                         </thead>

@@ -4,8 +4,6 @@
 @section('body-class', 'dashboard-page')
 
 @section('content')
-    @include('partials.global-header')
-
     <main class="container">
         @if (session('success'))
             <div class="success" role="status">
@@ -38,26 +36,62 @@
             <header class="page-header">
                 <div>
                     <h1 class="page-title">My Document Requests</h1>
-                    <p class="page-subtitle">Submit a new request and track the status of everything you have filed.</p>
+                    <p class="page-subtitle">Send a new request and see how it is going.</p>
                 </div>
             </header>
 
             <section class="stats-grid" aria-label="Request summary">
                 <div class="stat-card">
-                    <span class="stat-label"><i class="stat-dot"></i>Total Requests</span>
-                    <span class="stat-value">{{ $total }}</span>
+                    <div class="stat-label">
+                        <span class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                                <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                <path d="M10 9H8"></path>
+                                <path d="M16 13H8"></path>
+                                <path d="M16 17H8"></path>
+                            </svg>
+                        </span>
+                        Total Requests
+                    </div>
+                    <div class="stat-value">{{ $total }}</div>
                 </div>
                 <div class="stat-card tone-pending">
-                    <span class="stat-label"><i class="stat-dot"></i>Pending</span>
-                    <span class="stat-value">{{ $pending }}</span>
+                    <div class="stat-label">
+                        <span class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 6v6l4 2"></path>
+                            </svg>
+                        </span>
+                        Pending
+                    </div>
+                    <div class="stat-value">{{ $pending }}</div>
                 </div>
                 <div class="stat-card tone-approved">
-                    <span class="stat-label"><i class="stat-dot"></i>Approved</span>
-                    <span class="stat-value">{{ $approved }}</span>
+                    <div class="stat-label">
+                        <span class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </span>
+                        Approved
+                    </div>
+                    <div class="stat-value">{{ $approved }}</div>
                 </div>
                 <div class="stat-card tone-rejected">
-                    <span class="stat-label"><i class="stat-dot"></i>Rejected</span>
-                    <span class="stat-value">{{ $rejected }}</span>
+                    <div class="stat-label">
+                        <span class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="m15 9-6 6"></path>
+                                <path d="m9 9 6 6"></path>
+                            </svg>
+                        </span>
+                        Rejected
+                    </div>
+                    <div class="stat-value">{{ $rejected }}</div>
                 </div>
             </section>
 
@@ -72,27 +106,63 @@
 
             <header class="page-header">
                 <div>
-                    <h1 class="page-title">Request Administration</h1>
-                    <p class="page-subtitle">Review pending submissions, update statuses, and audit the full request history.</p>
+                    <h1 class="page-title">Review Requests</h1>
+                    <p class="page-subtitle">Check new requests and mark them as approved or rejected.</p>
                 </div>
             </header>
 
             <section class="stats-grid" aria-label="Request summary">
                 <div class="stat-card">
-                    <span class="stat-label"><i class="stat-dot"></i>All Records</span>
-                    <span class="stat-value">{{ $total }}</span>
+                    <div class="stat-label">
+                        <span class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                                <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                <path d="M10 9H8"></path>
+                                <path d="M16 13H8"></path>
+                                <path d="M16 17H8"></path>
+                            </svg>
+                        </span>
+                        All Records
+                    </div>
+                    <div class="stat-value">{{ $total }}</div>
                 </div>
                 <div class="stat-card tone-pending">
-                    <span class="stat-label"><i class="stat-dot"></i>Awaiting Review</span>
-                    <span class="stat-value">{{ $pending }}</span>
+                    <div class="stat-label">
+                        <span class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 6v6l4 2"></path>
+                            </svg>
+                        </span>
+                        Awaiting Review
+                    </div>
+                    <div class="stat-value">{{ $pending }}</div>
                 </div>
                 <div class="stat-card tone-approved">
-                    <span class="stat-label"><i class="stat-dot"></i>Approved</span>
-                    <span class="stat-value">{{ $approved }}</span>
+                    <div class="stat-label">
+                        <span class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </span>
+                        Approved
+                    </div>
+                    <div class="stat-value">{{ $approved }}</div>
                 </div>
                 <div class="stat-card tone-rejected">
-                    <span class="stat-label"><i class="stat-dot"></i>Rejected</span>
-                    <span class="stat-value">{{ $rejected }}</span>
+                    <div class="stat-label">
+                        <span class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="m15 9-6 6"></path>
+                                <path d="m9 9 6 6"></path>
+                            </svg>
+                        </span>
+                        Rejected
+                    </div>
+                    <div class="stat-value">{{ $rejected }}</div>
                 </div>
             </section>
 

@@ -7,6 +7,8 @@ networks:
 volumes:
   db_data:
     driver: local
+  app_vendor:
+    driver: local
 
 services:
   app:
@@ -19,6 +21,7 @@ services:
       - .env.container
     volumes:
       - .:/var/www
+      - app_vendor:/var/www/vendor
     networks:
       - laravel_net
     depends_on:

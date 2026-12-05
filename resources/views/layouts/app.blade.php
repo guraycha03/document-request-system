@@ -13,6 +13,14 @@
 </head>
 <body class="@yield('body-class')">
 
+    {{-- Global header: rendered once here so every authenticated page gets it.
+         Login is behind `guest` middleware, so auth() is never set there. --}}
+    @auth
+        @include('partials.global-header', [
+            'headerSubtitle' => trim($__env->yieldContent('headerSubtitle')) ?: null,
+        ])
+    @endauth
+
     @yield('content')
 
     <script>

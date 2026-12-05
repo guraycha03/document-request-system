@@ -8,13 +8,18 @@
     <div class="card">
         <div class="brand">
             <div class="brand-icon">
-                <img src="{{ asset('images/logo-img.png') }}" alt="Document Request System logo">
+                <svg class="lucide lucide-square-text" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                    <path d="M7 8h8"></path>
+                    <path d="M7 12h10"></path>
+                    <path d="M7 16h6"></path>
+                </svg>
             </div>
             <h1>Document Request System</h1>
         </div>
 
         <h2 class="card-title">Welcome Back</h2>
-        <p class="card-subtitle">Enter your credentials to access your account</p>
+        <p class="card-subtitle">Enter your email and password to sign in.</p>
 
         @if ($errors->any())
             <div class="error" role="alert">
