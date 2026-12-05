@@ -1,8 +1,8 @@
 <section class="card">
     <div class="card-head">
         <div>
-            <h2 class="card-title">Request a Document</h2>
-            <p class="card-subtitle">Fill out the form below to ask for a document.</p>
+            <h2 class="card-title">Request a Document or Item</h2>
+            <p class="card-subtitle">Request an academic document or borrow equipment for a student organization event.</p>
         </div>
     </div>
 
@@ -26,15 +26,19 @@
                 <div class="form-section-label">What you need</div>
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="item_name">Document</label>
+                        <label for="item_name">Request type</label>
                         <div class="custom-select is-empty" id="docTypeSelect">
                             <input type="hidden" name="item_name" id="item_name" value="" required>
-                            <button type="button" class="custom-select__control" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="item_name">
-                                <span class="custom-select__value">Choose a document</span>
+                            <button type="button" class="dropdown-control custom-select__control" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="item_name">
+                                <span class="custom-select__value">Choose a request type</span>
                                 <svg class="custom-select__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </button>
 
-                            <div class="custom-select__menu" role="listbox" aria-label="Document type">
+                            <div class="custom-select__menu" role="listbox" aria-label="Request type">
+                                <div class="custom-select__group">
+                                    <div class="custom-select__group-label">Equipment and Event Requests</div>
+                                    <button type="button" class="custom-select__option" role="option" data-value="Equipment Borrowing Request" aria-selected="false"><span>Equipment Borrowing Request</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
+                                </div>
                                 <div class="custom-select__group">
                                     <div class="custom-select__group-label">Academic Records</div>
                                     <button type="button" class="custom-select__option" role="option" data-value="Transcript of Records" aria-selected="false"><span>Transcript of Records</span><svg class="custom-select__check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></button>
@@ -73,8 +77,8 @@
                                 </div>
                             </div>
                         </div>
-                        <span class="custom-select__error">Please choose a document first.</span>
-                        <span class="field-hint">Pick the document you need from the list.</span>
+                        <span class="custom-select__error">Please choose a request type first.</span>
+                        <span class="field-hint">Pick a document or equipment borrowing request from the list.</span>
                     </div>
                     <div class="form-group">
                         <label for="quantity">Quantity</label>
@@ -114,8 +118,8 @@
                         <thead>
                             <tr>
                                 <th>No.</th>
-                                <th>Document</th>
-                                <th>Copies</th>
+                                <th>Request type</th>
+                                <th>Quantity</th>
                                 <th>Purpose</th>
                                 <th>Status</th>
                                 <th>Date Sent</th>

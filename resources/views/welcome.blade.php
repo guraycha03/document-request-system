@@ -107,7 +107,7 @@
             <header class="page-header">
                 <div>
                     <h1 class="page-title">Review Requests</h1>
-                    <p class="page-subtitle">Check new requests and mark them as approved or rejected.</p>
+                    <p class="page-subtitle">Review submitted requests and manage their current status.</p>
                 </div>
             </header>
 

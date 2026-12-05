@@ -3,8 +3,6 @@
 @section('title', 'Request #' . $documentRequest->id . ' - Document Request System')
 @section('body-class', 'dashboard-page')
 
-@section('headerSubtitle', 'Request Details')
-
 @section('content')
     <main class="container">
         <a href="{{ route('dashboard') }}" class="back-link">
@@ -14,6 +12,10 @@
             </svg>
             Back to dashboard
         </a>
+
+        <header class="page-header">
+            <h1 class="page-title">Request Details</h1>
+        </header>
 
         <section class="card">
             <div class="card-head detail-head">
@@ -35,7 +37,7 @@
                     <span class="detail-value">{{ $documentRequest->requester_email }}</span>
                 </div>
                 <div class="detail-item">
-                    <span class="detail-label">Copies</span>
+                    <span class="detail-label">Quantity</span>
                     <span class="detail-value">{{ $documentRequest->quantity }}</span>
                 </div>
                 <div class="detail-item">
@@ -53,17 +55,12 @@
                 <div class="detail-admin">
                     <div class="detail-admin-head">
                         <span class="detail-label">Change the status</span>
-                        <span class="field-hint">Only the status will change.</span>
                     </div>
 
                     <form action="{{ route('document-requests.update-status', $documentRequest) }}" method="POST" class="status-form detail-form">
                         @csrf
                         @method('PATCH')
-                        <select name="status" class="status-select" aria-label="Change the status for request {{ $documentRequest->id }}">
-                            <option value="pending" @selected($documentRequest->status === 'pending')>Pending</option>
-                            <option value="approved" @selected($documentRequest->status === 'approved')>Approved</option>
-                            <option value="rejected" @selected($documentRequest->status === 'rejected')>Rejected</option>
-                        </select>
+                        @include('partials.status-select', ['selectedStatus' => $documentRequest->status, 'requestId' => $documentRequest->id])
                         <button type="submit" class="button action-btn">Save</button>
                     </form>
                 </div>
