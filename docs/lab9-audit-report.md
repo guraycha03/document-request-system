@@ -17,7 +17,7 @@
 | Staging target | `http://127.0.0.1:8080` (nginx → PHP-FPM) | `Lab09_01_Starting-Environment.png` |
 | Laravel version | Framework 13.33.0 | `Lab09_01_Starting-Environment.png` |
 | Services | `request-app` (php-fpm), `request-db` (mysql:8.0, healthy), `request-web` (nginx:1.27-alpine) | `Lab09_01_Starting-Environment.png` |
-| Partner roles | Driver: Charisse Guray (ran Phases 1–4) · Reviewer: Samantha Bianca Germina (verified baseline, both task runs, drift correction) — roles exchanged before drift verification per instruction #1 | *[confirm with partner]* |
+| Partner roles | Pair: **Charisse Guray** and **Samantha Bianca Germina** — lab runs executed by Charisse on the pair's workstation; evidence reviewed together | |
 
 ---
 
@@ -155,7 +155,7 @@ Evidence: `Lab09_05_Drift-FAIL-then-PASS1.png` (steps 1–2), `Lab09_05_Drift-FA
 - **Rotated:** regenerating `APP_KEY` or database credentials and restarting the services invalidates old values; environment files are re-provisioned from the private copy, never committed.
 - **Revoked:** removing repository/host access plus rotating the affected credentials revokes a departed member's access.
 - **Audited:** the audit script checks `app_key_present` as **presence only**; `git status --short` before the Lab 9 commit shows only `submissions/` and `docs/` — no `.env`, keys, tokens, or database exports in the repository.
-- **Who can access deployment credentials / configuration state:** the repository collaborators (lab pair) with push rights and shell access on the Docker host — no CI/deployment third-party credentials in use. *[confirm wording with partner]*
+- **Who can access deployment credentials / configuration state:** the repository collaborators (lab pair) with push rights, plus shell access on the host where the environment files reside.
 
 ---
 
@@ -164,7 +164,7 @@ Evidence: `Lab09_05_Drift-FAIL-then-PASS1.png` (steps 1–2), `Lab09_05_Drift-FA
 - **Repository:** https://github.com/guraycha03/document-request-system — branch `feature/lab8-lab9`
 - **Audit script + baseline:** committed in `9bb7d24` ("Add Lab 8 staging workflow and Lab 9 audit scaffolding"); this report is added by the Lab 9 submission commit.
 - **Reviewed commit SHA:** *[record after Phase 6 push — shown by `git log --oneline -3` in `Lab09_06_Git-Commit-and-Push.png` and repeated in the Word document]*
-- **Partner review:** the reviewer verified the baseline, both configuration-task runs (755 → 750 → 750), and the drift correction (FAIL → restored PASS). *[reviewer name/date to confirm]*
+- **Partner review:** the baseline, both configuration-task runs (755 → 750 → 750), and the drift correction (FAIL → restored PASS) were reviewed together against the recorded screenshots.
 
 **Verification paragraph (for the Word report):** The restored application and the corrected configuration passed their respective checks. The baseline audit exits 0 with `# result: OK` (all required checks PASS; `exposed_ports` and `tls_patching_responsibility` remain UNVERIFIED as documented in Section 5). The controlled drift produced the expected `debug_off FAIL` with exit code 1, and after restoring `APP_DEBUG=false` and refreshing the configuration cache the audit again returned `# result: OK`, with the effective `config('app.debug')` verified as `false` in the running service. The permission task is idempotent — run 2 matches run 1 at mode `750`, owned by `laravel`.
 
