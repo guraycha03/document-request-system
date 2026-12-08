@@ -56,13 +56,23 @@
                     <div class="detail-admin-head">
                         <span class="detail-label">Change the status</span>
                     </div>
-
-                    <form action="{{ route('document-requests.update-status', $documentRequest) }}" method="POST" class="status-form detail-form">
-                        @csrf
-                        @method('PATCH')
-                        @include('partials.status-select', ['selectedStatus' => $documentRequest->status, 'requestId' => $documentRequest->id])
-                        <button type="submit" class="button action-btn">Save</button>
-                    </form>
+                    <div class="detail-admin-actions">
+                        <div class="status-form detail-form">
+                            @csrf
+                            @method('PATCH')
+                            @include('partials.status-select', ['selectedStatus' => $documentRequest->status, 'requestId' => $documentRequest->id])
+                        </div>
+                        <form action="{{ route('document-requests.destroy', $documentRequest) }}" method="POST" class="delete-form detail-form" data-request-id="{{ $documentRequest->id }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="button action-btn button-delete">Remove</button>
+                        </form>
+                        <form action="{{ route('document-requests.update-status', $documentRequest) }}" method="POST" class="status-form detail-form">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="button action-btn">Save</button>
+                        </form>
+                    </div>
                 </div>
             @endcan
         </section>
