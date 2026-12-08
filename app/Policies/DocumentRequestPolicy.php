@@ -44,4 +44,12 @@ class DocumentRequestPolicy
     {
         return $user->isAdministrator();
     }
+
+    /**
+     * Only an administrator may remove a request.
+     */
+    public function delete(User $user, DocumentRequest $documentRequest): bool
+    {
+        return $user->isAdministrator();
+    }
 }

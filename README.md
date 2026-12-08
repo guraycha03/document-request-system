@@ -4,14 +4,12 @@ A Laravel-based web application for submitting document requests and generating 
 
 ## Laboratory Reports
 
-Click a document icon to open the corresponding report.
-
 | | | |
 |:---:|:---:|:---:|
 | <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB1/view"><img src="public/images/document.png" width="64" alt="Laboratory 1" style="display:block;margin:0 auto;"></a><br>**Laboratory 1**<br>Establish Laravel project | <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB2/view"><img src="public/images/document.png" width="64" alt="Laboratory 2" style="display:block;margin:0 auto;"></a><br>**Laboratory 2**<br>Request data model | <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB3/view"><img src="public/images/document.png" width="64" alt="Laboratory 3" style="display:block;margin:0 auto;"></a><br>**Laboratory 3**<br>Role-based access control |
-| <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB4/view"><img src="public/images/document.png" width="64" alt="Laboratory 4" style="display:block;margin:0 auto;"></a><br>**Laboratory 4**<br>Container environment | <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB89/view"><img src="public/images/document.png" width="64" alt="Laboratories 8 &amp; 9" style="display:block;margin:0 auto;"></a><br>**Laboratories 8 &amp; 9**<br>Staging release &amp; secure config | <img src="public/images/document.png" width="64" alt="Laboratories 10 &amp; 11" style="display:block;margin:0 auto;"><br>**Laboratories 10 &amp; 11**<br>Monitoring, response &amp; DB backup *(Complete)* |
+| <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB4/view"><img src="public/images/document.png" width="64" alt="Laboratory 4" style="display:block;margin:0 auto;"></a><br>**Laboratory 4**<br>Container environment | <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB89/view"><img src="public/images/document.png" width="64" alt="Laboratories 8 &amp; 9" style="display:block;margin:0 auto;"></a><br>**Laboratories 8 &amp; 9**<br>Staging release &amp; secure config | <img src="public/images/document.png" width="64" alt="Laboratories 10 &amp; 11" style="display:block;margin:0 auto;"><br>**Laboratories 10 &amp; 11**<br>Monitoring, response &amp; DB backup |
 
-> **Laboratory 10 & 11** combined report is available here.
+> Click a document icon to open the corresponding report
 
 ---
 

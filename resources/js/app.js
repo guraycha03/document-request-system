@@ -252,4 +252,47 @@ document.addEventListener('DOMContentLoaded', function () {
     dialog.addEventListener('cancel', function () {
         restorePendingSelection();
     });
+
+    // Delete confirmation dialog (request removal, admin only)
+    const deleteDialog = document.getElementById('delete-confirmation-dialog');
+    const deleteMessage = document.getElementById('delete-confirmation-message');
+    const cancelDeleteButton = document.getElementById('cancel-delete');
+    const confirmDeleteButton = document.getElementById('confirm-delete');
+    if (!deleteDialog || !deleteMessage || !cancelDeleteButton || !confirmDeleteButton) return;
+
+    let pendingDeleteForm = null;
+
+    document.querySelectorAll('form.delete-form').forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            if (form.dataset.confirmedDelete === 'true') {
+                delete form.dataset.confirmedDelete;
+                return;
+            }
+
+            event.preventDefault();
+            pendingDeleteForm = form;
+            const requestId = form.dataset.requestId || '';
+            deleteMessage.textContent = 'Remove request #' + requestId + '? This cannot be undone.';
+            deleteDialog.showModal();
+        });
+    });
+
+    cancelDeleteButton.addEventListener('click', function () {
+        pendingDeleteForm = null;
+        deleteDialog.close();
+    });
+
+    confirmDeleteButton.addEventListener('click', function () {
+        if (!pendingDeleteForm) return;
+
+        const form = pendingDeleteForm;
+        pendingDeleteForm = null;
+        form.dataset.confirmedDelete = 'true';
+        deleteDialog.close();
+        form.requestSubmit();
+    });
+
+    deleteDialog.addEventListener('cancel', function () {
+        pendingDeleteForm = null;
+    });
 });

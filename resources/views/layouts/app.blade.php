@@ -19,6 +19,7 @@
         @include('partials.global-header')
         @if (auth()->user()->isAdministrator())
             @include('partials.status-confirmation')
+            @include('partials.delete-confirmation')
         @endif
     @endauth
 

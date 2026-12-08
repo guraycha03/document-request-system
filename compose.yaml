@@ -22,6 +22,7 @@ services:
     volumes:
       - .:/var/www
       - app_vendor:/var/www/vendor
+      - ./docker/php/opcache.ini:/usr/local/etc/php/conf.d/zz-lab10.ini:ro
     networks:
       - laravel_net
     depends_on:
