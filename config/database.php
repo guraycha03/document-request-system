@@ -61,6 +61,8 @@ return [
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                // Laboratory 10 — short connect timeout so readiness fails fast.
+                \PDO::ATTR_TIMEOUT => 2,
             ]) : [],
         ],
 
