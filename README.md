@@ -9,30 +9,15 @@ Click a document icon to open the corresponding report.
 | | | |
 |:---:|:---:|:---:|
 | <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB1/view"><img src="public/images/document.png" width="64" alt="Laboratory 1" style="display:block;margin:0 auto;"></a><br>**Laboratory 1**<br>Establish Laravel project | <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB2/view"><img src="public/images/document.png" width="64" alt="Laboratory 2" style="display:block;margin:0 auto;"></a><br>**Laboratory 2**<br>Request data model | <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB3/view"><img src="public/images/document.png" width="64" alt="Laboratory 3" style="display:block;margin:0 auto;"></a><br>**Laboratory 3**<br>Role-based access control |
-| <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB4/view"><img src="public/images/document.png" width="64" alt="Laboratory 4" style="display:block;margin:0 auto;"></a><br>**Laboratory 4**<br>Container environment | <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB89/view"><img src="public/images/document.png" width="64" alt="Laboratories 8 &amp; 9" style="display:block;margin:0 auto;"></a><br>**Laboratories 8 &amp; 9**<br>Staging release &amp; secure config | <img src="public/images/document.png" width="64" alt="Laboratories 10 &amp; 11" style="display:block;margin:0 auto;"><br>**Laboratories 10 &amp; 11**<br>Monitoring, response &amp; DB backup *(pending)* |
+| <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB4/view"><img src="public/images/document.png" width="64" alt="Laboratory 4" style="display:block;margin:0 auto;"></a><br>**Laboratory 4**<br>Container environment | <a href="https://drive.google.com/file/d/PLACEHOLDER_LAB89/view"><img src="public/images/document.png" width="64" alt="Laboratories 8 &amp; 9" style="display:block;margin:0 auto;"></a><br>**Laboratories 8 &amp; 9**<br>Staging release &amp; secure config | <img src="public/images/document.png" width="64" alt="Laboratories 10 &amp; 11" style="display:block;margin:0 auto;"><br>**Laboratories 10 &amp; 11**<br>Monitoring, response &amp; DB backup *(Complete)* |
 
 > **Laboratory 10 & 11** combined report is available here.
 
 ---
 
-## Laboratory 4 Documentation
-
-**[Germina_Samantha_Bianca_Guray_Charisse_Lab4.docx — Open](https://drive.google.com/file/d/PLACEHOLDER_LAB4/view)**
-
-
-**External copy:** 
-
-The completed Laboratory 3 & 4 Word document.
-
-[Open the Laboratory 3 docx file in Google Docs](https://docs.google.com/document/d/1_eXyKYUQcL4RLG5xBM083O3a8d5Ah6L5/edit?usp=sharing&ouid=117313599197372143557&rtpof=true&sd=true)
-
-[Open the Laboratory 4 docx file in Google Docs](https://docs.google.com/document/d/1wzKMWB86FFJDXnh6es2O_Q_m0NkX9ZmN/edit?usp=sharing&ouid=117313599197372143557&rtpof=true&sd=true)
-
----
-
 ## Screenshots
 
-![Document Request and Generation System](screenshots/lab-04.png)
+![Document Request and Generation System](screenshots/screenshot.png)
 
 
 ## Student Information
