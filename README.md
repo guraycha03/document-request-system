@@ -2,16 +2,22 @@
 
 A Laravel-based web application for submitting document requests and generating requested documents.
 
-Laboratory 1 — ESTABLISH THE LARAVEL PROJECT AND MAP ITS DEVOPS WORKFLOW  
-Laboratory 2 — PLAN AND IMPLEMENT THE REQUEST DATA MODEL  
-Laboratory 3 — IMPLEMENT ROLE-BASED ACCESS AND USER ID OWNERSHIP  
-Laboratory 4 — RUN LARAVEL IN A REPRODUCIBLE CONTAINER ENVIRONMENT
+## Laboratory Reports
+
+Click a document icon to open the corresponding report.
+
+| | | | |
+|:---:|:---:|:---:|:---:|
+| <a href="submissions/Germina_Samanta_Bianca,Guray_Charisse_Lab1.pdf"><img src="public/images/document.png" width="64" alt="Laboratory 1"></a><br>**Laboratory 1**<br>Establish the Laravel project | <a href="submissions/Germina_Samantha_Bianca_Guray_Charisse_Lab2.docx"><img src="public/images/document.png" width="64" alt="Laboratory 2"></a><br>**Laboratory 2**<br>Request data model | <a href="submissions/Germina_Samantha_Bianca_Guray_Charisse_Lab3.docx"><img src="public/images/document.png" width="64" alt="Laboratory 3"></a><br>**Laboratory 3**<br>Role-based access control | <a href="submissions/Germina_Samantha_Bianca_Guray_Charisse_Lab4.docx"><img src="public/images/document.png" width="64" alt="Laboratory 4"></a><br>**Laboratory 4**<br>Container environment |
+| <a href="submissions/Germina_Samantha_Bianca_Guray_Charisse_Lab8.docx"><img src="public/images/document.png" width="64" alt="Laboratory 8"></a><br>**Laboratory 8**<br>Controlled staging release | <a href="submissions/Germina_Samantha_Bianca_Guray_Charisse_Lab9.docx"><img src="public/images/document.png" width="64" alt="Laboratory 9"></a><br>**Laboratory 9**<br>Audit and automate secure configuration | <a href="submissions/Germina_Samantha_Bianca_Guray_Charisse_Lab10.docx"><img src="public/images/document.png" width="64" alt="Laboratory 10"></a><br>**Laboratory 10**<br>Monitoring and incident response | <a href="submissions/Germina_Samantha_Bianca_Guray_Charisse_Lab8and9.docx"><img src="public/images/document.png" width="64" alt="Laboratories 8 and 9"></a><br>**Laboratories 8 & 9**<br>Combined report |
+
+> **Laboratory 11** and the combined **Laboratories 10 & 11** report are added here once that laboratory's evidence is complete.
 
 ---
 
 ## Laboratory 4 Documentation
 
-**[Germina_Samantha_Bianca_Guray_Charisse_Lab4.docx — Download](https://github.com/guraycha03/document-request-system/raw/main/Germina_Samantha_Bianca_Guray_Charisse_Lab4.docx)**
+**[Germina_Samantha_Bianca_Guray_Charisse_Lab4.docx — Download](https://github.com/guraycha03/document-request-system/raw/main/submissions/Germina_Samantha_Bianca_Guray_Charisse_Lab4.docx)**
 
 
 **External copy:** 
