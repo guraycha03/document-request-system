@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\DocumentRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class DocumentRequestController extends Controller
 {
@@ -71,6 +73,15 @@ class DocumentRequestController extends Controller
         $documentRequest->status = 'pending';
         $documentRequest->save();
 
+        // Laboratory 10 — structured event logged only after the save succeeds.
+        // Sanitized: identifiers and outcome only. No purpose text, names,
+        // e-mail addresses, credentials, tokens, or request descriptions.
+        Log::info('request.created', [
+            'request_id' => (string) Str::uuid(),
+            'record_id'  => $documentRequest->id,
+            'outcome'    => 'success',
+        ]);
+
         return redirect()->route('dashboard')->with('success', 'Your request has been sent!');
     }
 
@@ -92,6 +103,37 @@ class DocumentRequestController extends Controller
         $documentRequest->status = $validated['status'];
         $documentRequest->save();
 
+        // Laboratory 10 — structured event logged only after the save succeeds.
+        // Sanitized: identifiers and outcome only.
+        Log::info('request.status_updated', [
+            'request_id' => (string) Str::uuid(),
+            'record_id'  => $documentRequest->id,
+            'outcome'    => 'success',
+        ]);
+
         return redirect()->route('dashboard')->with('success', 'Status updated.');
+    }
+
+    /**
+     * REMOVE — DELETE /document-requests/{documentRequest}
+     * Administrator only. Permanently deletes the request record.
+     */
+    public function destroy(Request $request, DocumentRequest $documentRequest)
+    {
+        Gate::authorize('delete', $documentRequest);
+
+        $recordId = $documentRequest->id;
+        $documentRequest->delete();
+
+        // Laboratory 10 — structured event logged only after the delete succeeds.
+        // Sanitized: identifiers and outcome only. No purpose text, names,
+        // e-mail addresses, credentials, tokens, or request descriptions.
+        Log::info('request.deleted', [
+            'request_id' => (string) Str::uuid(),
+            'record_id'  => $recordId,
+            'outcome'    => 'success',
+        ]);
+
+        return redirect()->route('dashboard')->with('success', 'Request removed.');
     }
 }
